@@ -1,0 +1,137 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4.
+version: "v0.4"
+
+project:
+  name: "Irrationality sequences with prescribed growth: Theorem 2.7 of Kovač–Tao (Erdős Problem 264)"
+  description: >-
+    A Lean 4 proof of Theorem 2.7 of Kovač and Tao, "On several irrationality problems for Ahmes
+    series", for functions F with natural number values. A sequence of natural numbers a_n is an
+    irrationality sequence if the sum of 1/(a_n + b_n) is irrational for every bounded sequence of
+    integers b_n such that b_n and a_n + b_n are nonzero for all n. The theorem: if F(n+1)/F(n)
+    tends to infinity, then some irrationality sequence a_n is asymptotic to F(n). For example,
+    some irrationality sequence is asymptotic to n!. Erdős Problem 264 asks whether 2^n and n! are
+    irrationality sequences; this theorem does not answer that question. The statement is
+    Erdos264.erdos_264.variants.ko_tao_pos of google-deepmind/formal-conjectures. The proof uses a
+    version of the separation lemma of the paper (Lemma 6.2). It replaces the random construction
+    of the paper with a deterministic diagonal construction.
+  authors:
+    - "Adam Haytoumi"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Adam Haytoumi"
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11J72", "11D68", "40A05"]
+
+sources:
+  - title: "On several irrationality problems for Ahmes series"
+    authors:
+      - "Vjekoslav Kovač"
+      - "Terence Tao"
+    id: "arXiv:2406.17593"
+    type: paper
+    location: "Acta Mathematica Hungarica 175 (2025), 572–608, https://doi.org/10.1007/s10474-025-01528-0; preprint https://arxiv.org/abs/2406.17593"
+    relationship: formalizes
+    note: >-
+      The Lean theorem is Theorem 2.7 of the paper, in the numbering of arXiv version 4, for
+      functions F with natural number values. The paper proves it in Section 6 with a random
+      construction (Proposition 6.1) and a separation lemma (Lemma 6.2). The Lean proof uses a
+      version of Lemma 6.2 with other windows and constants. It replaces the random construction
+      with a deterministic diagonal construction. fidelity.divergences lists the differences.
+    author_endorsement: not-contacted
+  - title: "Erdős Problem #264"
+    authors:
+      - "Thomas F. Bloom"
+    type: other
+    location: "https://www.erdosproblems.com/264"
+    relationship: background
+    note: >-
+      Web page of the Erdős Problems database. It states the problem ([ErGr80, p. 63],
+      [Er88c, p. 105]): are 2^n and n! irrationality sequences? It reports the results of Kovač and
+      Tao, including the theorem formalized here.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/tree/79ee62f15b78fb47d33c4193315bdec9fa708bf0"
+    relationship: other
+    note: >-
+      States this theorem as Erdos264.erdos_264.variants.ko_tao_pos in
+      FormalConjectures/ErdosProblems/264.lean, with the category "research solved" and without a
+      proof. The definition Erdos264.IsIrrationalitySequence and the theorem of the Challenge are
+      verbatim copies from this commit.
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-12-04-000002&version=1"
+    relationship: independent
+    note: >-
+      Registry entry of ChironTheCentaur/formal-conjectures-proofs. For the same definition, it
+      proves Erdos264.erdos_264.variants.ko_tao_neg (a criterion of the same paper for sequences
+      that are not irrationality sequences) and Erdos264.erdos_264.parts.i (2^n is not an
+      irrationality sequence). Its registered theorems do not include the theorem of this
+      repository. This repository uses no code from it.
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-12-09-000003&version=1"
+    relationship: independent
+    note: >-
+      Registry entry of acikgozibrahim032-hub/erdos264-lean4-proof. For the same definition, it
+      proves Erdos264.erdos_264.variants.example (2^(2^n) is an irrationality sequence). This
+      repository uses no code from it.
+
+status:
+  scope: >-
+    One theorem: Theorem 2.7 of the paper, for functions F from the natural numbers to the natural
+    numbers. The paper allows positive real values of F. The other results of the paper are not
+    part of this repository. The theorem does not decide whether 2^n or n! is an irrationality
+    sequence.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "Claude Fable 5.2"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI agents in Claude Code did the mathematical work and the Lean work. Claude Opus 5.5 read
+        the paper, designed the deterministic proof and wrote the statements of the Lean lemmas.
+        Claude Fable 5.2 proved the lemmas in Lean, ported the proof from Lean v4.33.1 to v4.36.0
+        and prepared this repository.
+  notes: >-
+    Adam Haytoumi directed the work. AI agents proposed the theorem to formalize, designed the
+    proof and wrote all Lean code.
+
+fidelity:
+  divergences: >-
+    Statement. (1) F has natural number values; the paper allows positive real values. (2)
+    Sequences are indexed from 0, not from 1. (3) The paper defines Type 3 irrationality sequences
+    among the strictly increasing sequences of positive integers. The Lean definition has no such
+    condition, and the Lean theorem does not state that a_n is positive or increasing. (4) Lean
+    conventions: the sum of a series that does not converge unconditionally is 0, and x / 0 = 0.
+    So the Lean hypothesis allows F(n) = 0 for finitely many n. Proof. (5) A deterministic
+    diagonal construction replaces the random construction of Proposition 6.1. (6) The separation
+    lemma has other windows and constants than Lemma 6.2.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    The Lean kernel checked the proof. AI agents compared the Lean statement with Theorem 2.7 and
+    with the definition of Type 3 irrationality sequences in the paper. They ran the soundness
+    checks of the README: build, source scan, axiom report, Comparator, con-ron, NanoDa and
+    leanchecker. No independent human mathematical review.
+
+alignment:
+  namespace: "Erdos264"
+  statements:
+    - source: "Kovač–Tao, Theorem 2.7"
+      lean: "Erdos264.erdos_264.variants.ko_tao_pos"
+      module: "Solution"
+      status: "proved"
+      note: "For functions F with natural number values. See fidelity.divergences."
+    - source: "Kovač–Tao, Lemma 6.2"
+      lean: "Erdos264.KoTaoPos.hasSum_injective"
+      module: "Solution"
+      status: "adapted"
+      note: >-
+        The Lean lemma takes centres G_n and radii D_n with G_n > 0, 4 G_n ≤ G_(n+1), 2 D_n ≤ G_n
+        and 128 D_(n+1) G_n^2 ≤ G_(n+1)^2. Two integer sequences within D_n of G_n with the same
+        reciprocal sum are equal. The paper uses the windows -c_n < d_n ≤ 2 c_n around the floor
+        of F(n).
